@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Password Generator </title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="container">
+        <h1> Password Generator </h1>
+        <!-- Password container -->
+        <div class="password-container">
+
+            <input type="text" id="password" placeholder="Generated Password" readonly>
+            <i class="far fa-clipboard" id="copy-btn" title="Copy to clipboard"></i>
+        </div>
+
+        <div class="options">
+            <div class="option">
+                <label>Password Length: </label>
+                <div class="range-container">
+                    <input type="range" id="length" min="4" max="32" value="12">
+                    <span id="length-value">12</span>
+                </div>
+            
+            <div class="option">
+                <label><input type="checkbox" id="uppercase"> Include Uppercase Letters</label>
+            </div>
+            <div class="option">
+                <label><input type="checkbox" id="lowercase"> Include Lowercase Letters</label>
+            </div>
+            <div class="option">
+                <label><input type="checkbox" id="numbers"> Include Numbers</label>
+            </div>
+            <div class="option">
+                <label><input type="checkbox" id="symbols"> Include Symbols</label>
+            </div>
+            
+            </div>
+            </div>
+        <button id="generate-btn"> 
+            <i class="fas fa-sync"></i> 
+            Generate Password </button>
+
+            <div class="strength-container">
+                <p>Password Strength: <span id="strength-label">Weak</span></p>
+                <div class="strength-meter" id="strength-meter">
+                    <div class="strength-bar"></div>
+                </div>                  
+
+            </div>
+
+          
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

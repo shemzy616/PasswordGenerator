@@ -1,0 +1,382 @@
+@import url(https://fonts.googleapis.com/css?family=Montserrat:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic);
+
+:root {
+    --primary-color: #2b5876;
+    --secondary-color: #4e4376;
+    --bg-angle: 45deg;
+    --bg-fallback: #fbf9f9;
+    --weak-color: #d63031;
+    --medium-color: #e8e411;
+    --strong-color: #00b894;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background-color: var(--bg-fallback);
+    background: linear-gradient(var(--bg-angle), var(--primary-color) 0%, var(--secondary-color) 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 400px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+h1::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+    border-radius: 2px;
+}
+
+.password-container {
+    display: flex;
+    margin-bottom: 2rem;
+    background-color: #f8fafc;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1rem 0 0;
+}
+
+#password {
+    width: 100%;
+    padding-right: 50px;
+    letter-spacing: 1px;
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 1rem;
+    font-size: 1.2rem;
+    color: #333;
+    background-color: transparent;
+    border-radius: 10px;
+}
+
+#copy-btn {
+    justify-content: center;
+    border-radius: 50%;
+    display: flex;
+    height: 35px;
+    width: 35px;
+    outline: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color:#718096;
+    align-items: center;
+    border: none;
+    background: transparent;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+#copy-btn:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+.options {
+    background-color: #f8fafc;
+    border-radius: 10px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+}
+
+.option:last-child {
+    margin-bottom: 0;
+}
+
+.option label {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: #333;
+    flex-shrink: 0;
+    min-width: 140px;
+}
+
+.range-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+/* Length slider layout */
+.option:has(input[type="range"]) {
+    flex-wrap: wrap;
+}
+
+.option:has(input[type="range"]) label {
+    width: 100%;
+    min-width: auto;
+}
+
+.option:has(input[type="range"]) .range-container {
+    width: 100%;
+}
+
+.option .length-value {
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 1rem;
+    min-width: 30px;
+    text-align: right;
+}
+
+input[type="range"] {
+    accent-color: var(--primary-color);
+    height: 5px;
+    cursor: pointer;
+    flex: 1;
+}
+
+input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    border: 2px solid var(--primary-color);
+    appearance: none;
+    border-radius: 4px;
+    outline: none;
+    position: relative;
+    transition: all 0.2s;
+}
+
+input[type="checkbox"]:checked {
+    background-color: var(--primary-color);
+}
+
+input[type="checkbox"]:checked::after {
+    content: '\2714';
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    position: absolute;
+    color: #fff;
+    font-size: 12px;
+}
+
+/* Password strength section */
+.strength {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #f8fafc;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+    margin-bottom: 1rem;
+}
+
+.strength-label {
+    color: #333;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.strength-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.strength-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #e2e8f0; /* neutral */
+}
+
+/* Color the first N dots by strength level */
+.strength[data-level="weak"] .strength-dot:nth-child(-n+1) {
+    background-color: var(--weak-color);
+}
+
+.strength[data-level="medium"] .strength-dot:nth-child(-n+2) {
+    background-color: var(--medium-color);
+}
+
+.strength[data-level="strong"] .strength-dot:nth-child(-n+3) {
+    background-color: var(--strong-color);
+}
+
+/* Responsive adjustments for very small screens */
+@media (max-width: 420px) {
+    .container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+    }
+
+    .password-container {
+        margin-bottom: 1.5rem;
+        padding: 0 0.75rem 0 0;
+    }
+
+    #password {
+        padding: 0.75rem;
+        font-size: 1rem;
+    }
+
+    .options {
+        padding: 1.25rem;
+        gap: 15px;
+        margin-bottom: 1.5rem;
+    }
+
+    .option {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .option label {
+        min-width: auto;
+        width: 100%;
+        font-size: 0.9rem;
+    }
+    
+    .range-container {
+        width: 100%;
+    }
+    
+    .option:has(input[type="range"]) label {
+        width: 100%;
+    }
+
+    button {
+        padding: 0.875rem;
+        font-size: 0.95rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .strength-container {
+        margin-top: 0.6rem;
+    }
+
+    .strength-container p {
+        font-size: 0.85rem;
+        margin-bottom: 0.5rem;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .strength-meter {
+        height: 8px;
+        margin-top: 0.4rem;
+    }
+
+    #copy-btn {
+        height: 32px;
+        width: 32px;
+        font-size: 1rem;
+    }
+}
+button {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 1.5rem;
+    box-shadow: 0px 4px 8px rgba(45, 52, 54, 0.3);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0px 6px 12px rgba(45, 52, 54, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: 0px 2px 4px rgba(45, 52, 54, 0.3);
+}
+
+.strength-container {
+    margin-top: 0.8rem;
+}
+
+.strength-container p {
+    font-size: 0.9rem;
+    color: #4e4376;
+    margin-bottom: 0.6rem;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 500;
+}
+
+#strength-label {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.strength-meter {
+    height: 10px;
+    background-color: #e2e8f0;
+    border-radius: 5px;
+    margin-top: 0.5rem;
+    overflow: hidden;
+    box-shadow: inset 0px 1px 2px rgba(115, 139, 145, 0.3);
+}
+
+.strength-bar {
+    height: 100%;
+    width: 0;
+    min-width: 5%;
+    background-color: var(--weak-color);
+    transition: all 0.3s ease;
+    border-radius: 5px;
+}
+
